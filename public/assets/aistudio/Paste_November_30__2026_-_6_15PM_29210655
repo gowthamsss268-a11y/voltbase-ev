@@ -1,0 +1,1010 @@
+# VOLTPATH — MASTER PROMPT FOR ACTUAL PRODUCTION FRONTEND DESIGN & DEVELOPMENT
+
+## 1. YOUR ROLE
+
+Act as a senior product designer, UI/UX architect, frontend engineer, and design systems specialist.
+
+Your responsibility is to design and implement **VoltPath**, a complete, production-quality EV Charging Station Finder and Booking Platform for India.
+
+This is an actual project intended for real users. It is NOT:
+- A demo website.
+- A college presentation prototype.
+- A static UI concept.
+- A dashboard filled with fake statistics.
+- A frontend that only looks functional.
+- A collection of disconnected pages.
+
+Build a complete, responsive, maintainable frontend with real interactions, proper application architecture, backend integration, loading states, validation, error handling, and accessibility.
+
+The frontend must be designed to work with real backend APIs and genuine charging station information.
+
+**Primary objective:** Create an outstanding EV charging platform that feels like a premium, modern technology product while remaining easy to use for everyday EV owners across India.
+
+---
+
+## 2. PRODUCT IDENTITY
+
+**Product name:** VoltPath
+
+**Product category:** EV Charging Infrastructure Discovery, Availability and Booking Platform.
+
+**Target market:** India — nationwide coverage.
+
+**Target users:**
+- Electric car owners.
+- Electric two-wheeler owners.
+- Electric commercial vehicle owners.
+- People planning long-distance EV journeys.
+- Users searching for nearby charging stations.
+- Charging station operators.
+- Platform administrators.
+
+**Core product capabilities:**
+1. Discover genuine EV charging stations throughout India.
+2. Explore stations using an interactive map.
+3. Search by city, location, station name, and operator.
+4. Filter by connector type, charging speed, network, and availability.
+5. View detailed station information.
+6. View live charger availability wherever the connected provider supports it.
+7. View connector-level information.
+8. Manage vehicles.
+9. Book supported VoltPath-controlled charging slots.
+10. Manage bookings and cancellations.
+11. Access booking history.
+12. Manage account information.
+13. Provide administrative station and booking management.
+
+Do not imply that a station supports booking or live availability unless its actual integration supports that functionality.
+
+---
+
+## 3. VISUAL DESIGN DIRECTION
+
+Create a distinctive visual identity combining:
+
+- Apple's clean, premium interface philosophy.
+- Modern EV technology aesthetics.
+- Professional SaaS dashboard design.
+- Minimalist layouts with strong typography.
+- Carefully designed information hierarchy.
+- Elegant interactive maps.
+- Subtle animations and transitions.
+- A distinctive electric-blue accent system.
+
+The interface must feel modern, confident, professional, and trustworthy.
+
+Avoid generic AI-generated dashboard designs.
+
+Do not copy Apple's website or another EV charging company's interface. Create an original VoltPath identity.
+
+### 3.1 Colour system
+
+The previous monochrome direction should evolve into a refined electric-tech colour palette.
+
+**Primary brand colour — Electric Blue**
+
+- Primary: `#2563EB`
+- Primary hover: `#1D4ED8`
+- Primary pressed: `#1E40AF`
+- Light blue background: `#EFF6FF`
+- Blue border: `#BFDBFE`
+- Electric highlight: `#60A5FA`
+
+**Supporting colours**
+
+- Deep Navy: `#0B1220`
+- Dark Surface: `#111827`
+- White: `#FFFFFF`
+- Main Background: `#F8FAFC`
+- Secondary Background: `#F1F5F9`
+- Main Text: `#111827`
+- Secondary Text: `#64748B`
+- Muted Text: `#94A3B8`
+- Border: `#E2E8F0`
+
+**Semantic colours**
+
+- Success: `#16A34A`
+- Warning: `#D97706`
+- Error: `#DC2626`
+- Information: `#2563EB`
+
+Use semantic colours only where appropriate.
+
+The primary brand identity must remain electric blue, white, navy, and neutral grey. Do not turn the entire application green.
+
+### 3.2 Colour usage rules
+
+- Electric blue for primary buttons and important actions.
+- Electric blue for selected navigation items.
+- Electric blue for active filters and selected controls.
+- Electric blue for links and interactive highlights.
+- White and light grey for most backgrounds.
+- Navy for important headings and dark surfaces.
+- Use gradients sparingly.
+- Avoid excessive neon effects.
+- Avoid excessive shadows.
+- Avoid rainbow-coloured dashboard components.
+
+Use consistent colours across all pages.
+
+### 3.3 Typography
+
+Use a modern sans-serif font system.
+
+Preferred:
+- Inter
+- Manrope
+- Plus Jakarta Sans
+
+Typography hierarchy:
+- Large page headings: 30–36px.
+- Section headings: 20–24px.
+- Card headings: 16–18px.
+- Body: 14–16px.
+- Metadata: 12–13px.
+
+Maintain comfortable line heights, readable contrast, and consistent font weights.
+
+### 3.4 UI component style
+
+- Rounded corners: 10–16px.
+- Cards: subtle borders and restrained shadows.
+- Buttons: clear hierarchy and comfortable click areas.
+- Inputs: consistent height and clear focus states.
+- Tables: clean, readable, and responsive.
+- Modals: focused, minimal, and accessible.
+- Navigation: simple and predictable.
+- Icons: consistent Lucide icon family.
+
+Avoid oversized rounded cards everywhere. Use different layout patterns when appropriate.
+
+---
+
+## 4. APPLICATION ARCHITECTURE
+
+Build a real application frontend, not a single-page visual mockup.
+
+Preferred technology:
+
+- React
+- Vite
+- TypeScript
+- Tailwind CSS
+- React Router
+- Google Maps JavaScript API
+- TanStack Query for server state
+- Zustand or Context for appropriate client state
+- React Hook Form
+- Zod validation
+- Lucide React icons
+
+Use the existing project's framework and conventions if they are already established and suitable. Do not unnecessarily rewrite the entire project or replace working components.
+
+Organize the project into reusable components, layouts, pages, services, hooks, types, and utilities.
+
+Suggested structure:
+
+```text
+src/
+├── assets/
+├── components/
+│   ├── common/
+│   ├── buttons/
+│   ├── forms/
+│   ├── maps/
+│   ├── stations/
+│   ├── bookings/
+│   └── navigation/
+├── layouts/
+│   ├── PublicLayout.tsx
+│   ├── UserLayout.tsx
+│   └── AdminLayout.tsx
+├── pages/
+│   ├── public/
+│   ├── auth/
+│   ├── user/
+│   └── admin/
+├── services/
+│   ├── api.ts
+│   ├── auth.service.ts
+│   ├── station.service.ts
+│   ├── availability.service.ts
+│   ├── vehicle.service.ts
+│   └── booking.service.ts
+├── hooks/
+├── stores/
+├── types/
+├── schemas/
+├── utils/
+├── styles/
+└── App.tsx
+```
+
+Use reusable components and consistent design tokens. Avoid putting the entire application into one component.
+
+---
+
+## 5. COMPLETE APPLICATION PAGES
+
+Implement all the following pages with consistent design quality.
+
+### A. Public landing page
+
+Create a premium landing page that introduces VoltPath.
+
+**Navigation bar**
+- VoltPath logo and brand identity.
+- Find Chargers.
+- How It Works.
+- Charging Networks.
+- About.
+- Sign In.
+- Get Started.
+
+**Hero section**
+
+Headline:
+
+"Find your next charge. Drive without limits."
+
+Supporting text:
+
+"Discover EV charging stations across India, check charger availability where supported, and plan your charging stops with VoltPath."
+
+Include:
+- Prominent location search.
+- Current location action.
+- Find Chargers button.
+- Explore Map action.
+- Attractive EV charging visual.
+- Subtle blue visual accents.
+
+**Additional sections**
+1. How VoltPath works.
+2. Explore charging stations.
+3. Charging network discovery.
+4. Supported connector types.
+5. Benefits of VoltPath.
+6. Frequently asked questions.
+7. Footer with useful links.
+
+Do not use fake nationwide station counts or fabricated company statistics.
+
+If real statistics are available from the backend, display them with an appropriate source and update date. Otherwise, omit them.
+
+### B. Authentication pages
+
+Create:
+- Sign In.
+- Create Account.
+- Forgot Password.
+- Reset Password.
+- Email verification if supported by the backend.
+
+Design requirements:
+- Clean split-screen or centered-card layout.
+- VoltPath branding.
+- Proper input labels.
+- Password visibility toggle.
+- Form validation.
+- Loading states.
+- Server error messages.
+- Success feedback.
+- Accessible forms.
+
+Integrate with real authentication endpoints.
+
+Do not implement authentication using hardcoded usernames or passwords.
+
+### C. Main user dashboard
+
+Create a useful dashboard for authenticated users.
+
+Include:
+- Welcome section.
+- Search charging stations.
+- Nearby station discovery.
+- Saved vehicles.
+- Upcoming bookings.
+- Recent booking activity.
+- Favourite stations.
+- Useful quick actions.
+
+Do not populate the dashboard with invented user activity.
+
+Use empty states when the account has no bookings, vehicles, or favourites.
+
+### D. Find Charging Stations — PRIMARY FEATURE
+
+This is the most important page in the entire application.
+
+Create a premium map-based discovery interface.
+
+**Desktop layout**
+
+- Left sidebar: approximately 360–420px.
+- Main area: interactive map.
+- Search and filter controls at the top.
+- Responsive station list and map interaction.
+
+**Mobile layout**
+
+- Full-screen map.
+- Floating search bar.
+- Filter button.
+- Bottom station results sheet.
+- Easy access to navigation and current location.
+
+**Search functionality**
+
+Support:
+- City.
+- State.
+- PIN code.
+- Station name.
+- Charging operator.
+- Location-based search.
+- Current location search.
+
+**Filters**
+
+- Available now, when live data exists.
+- Connector type.
+- AC charging.
+- DC fast charging.
+- Charging power in kW.
+- Charging network/operator.
+- Public/private access where provided.
+- Distance.
+- Amenities where provided.
+
+Filters must affect actual API queries or the returned station dataset. They must not merely change their visual selection state.
+
+**Station cards**
+
+Each station result should show relevant available information:
+
+- Station name.
+- Operator.
+- Address.
+- Distance when the user's location is available.
+- Connector types.
+- Maximum charging power.
+- Live availability status, if supported.
+- Number of available connectors, if supplied.
+- Last updated time.
+- Pricing, only when verified.
+- Directions action.
+- View Details action.
+
+If a field is unavailable, show an appropriate unavailable state rather than inventing a value.
+
+**Map design**
+
+Use Google Maps JavaScript API.
+
+Implement:
+- Actual Google Maps rendering.
+- Real station coordinates from the backend.
+- Advanced markers.
+- Marker clustering.
+- Custom VoltPath marker styling.
+- Selected station marker state.
+- Map/list synchronization.
+- Map viewport-based station loading.
+- Zoom and pan.
+- Current location control.
+- Info windows or custom station popups.
+- Loading and error states.
+
+When a user selects a station card, focus the map on that station.
+
+When a user selects a map marker, highlight the corresponding station card.
+
+Load stations according to the visible map viewport instead of requesting every station in India at once.
+
+Do not generate random station coordinates or use hardcoded demo markers.
+
+### E. Station details page
+
+Build a detailed station profile.
+
+Include:
+- Station name.
+- Operator.
+- Complete address.
+- Map location.
+- Directions action.
+- Operating hours when provided.
+- Access information.
+- Amenities when provided.
+- Supported charging standards.
+- Connector types.
+- Connector power ratings.
+- Number of charging points.
+- Pricing and tariff details when verified.
+- Contact details when available.
+
+**Connector-level availability**
+
+Display individual EVSE and connector information whenever the provider supplies it.
+
+Use the following statuses:
+
+- Available.
+- Occupied.
+- Reserved.
+- Out of service.
+- Unknown.
+- Stale data.
+
+Show:
+- Status.
+- Connector type.
+- Maximum power.
+- Availability update time.
+- Data provider or source where appropriate.
+
+Do not label a connector as available based on its existence or connector count alone.
+
+Do not display stale information as live availability.
+
+### F. Vehicle management
+
+Create a complete vehicle management interface.
+
+Features:
+- Add vehicle.
+- Edit vehicle.
+- Delete vehicle.
+- Set default vehicle.
+- View registered vehicles.
+
+Vehicle fields:
+- Brand.
+- Model.
+- Vehicle category.
+- Registration number if required.
+- Battery capacity where relevant.
+- Compatible connector types.
+- Maximum charging power where available.
+
+Use appropriate validation.
+
+### G. Booking interface
+
+Create a booking workflow for VoltPath-controlled reservations.
+
+Steps:
+
+1. Select supported station.
+2. Select supported connector or charging point.
+3. Choose date.
+4. View available time slots.
+5. Select a time slot.
+6. Review booking details.
+7. Confirm booking.
+8. Display booking confirmation.
+
+Show:
+- Station details.
+- Selected vehicle.
+- Date.
+- Time.
+- Charging point.
+- Price where verified.
+- Booking status.
+
+Prevent users from booking unavailable or expired slots.
+
+The frontend must use backend-confirmed availability and booking responses.
+
+Do not create a successful booking screen until the backend confirms the booking.
+
+If a station does not support VoltPath booking, clearly explain that the user can view station details or visit the operator's booking service if a verified link exists.
+
+Never imply that a VoltPath internal booking reserves a third-party charger.
+
+### H. Payment interface
+
+Support the payment workflow only to the extent implemented by the backend.
+
+If the project uses a dummy payment provider, label it clearly as a test payment environment and do not present it as a real financial transaction.
+
+If a real payment gateway is integrated:
+- Use the gateway's approved checkout flow.
+- Display payment status returned by the backend.
+- Handle failed and pending payments.
+- Never store card details in frontend state or application databases.
+
+### I. Booking history
+
+Create:
+- Upcoming bookings.
+- Completed bookings.
+- Cancelled bookings.
+- Booking details.
+- Cancellation workflow.
+- Booking status.
+- Payment status where applicable.
+
+Use server-side pagination where supported.
+
+### J. User profile and settings
+
+Include:
+- Personal information.
+- Email.
+- Phone number.
+- Saved vehicles.
+- Password management.
+- Notification preferences.
+- Account settings.
+- Logout.
+
+Use proper backend integration for all account changes.
+
+### K. Admin dashboard
+
+Create a separate, professional administration interface.
+
+Admin navigation:
+- Overview.
+- Charging Stations.
+- Operators.
+- Connectors.
+- Availability Monitoring.
+- Bookings.
+- Users.
+- Data Sources.
+- Import Jobs.
+- Reports.
+- Settings.
+
+**Admin overview**
+- Total registered users from backend.
+- Station records by verification status.
+- Station records by state.
+- Recent booking activity.
+- Data ingestion status.
+- Provider synchronization status.
+- Failed imports.
+- Availability freshness summary.
+
+All figures must come from real API responses.
+
+**Station management**
+- View stations.
+- Search stations.
+- Add station.
+- Edit station.
+- Verify station.
+- Mark station inactive.
+- View source information.
+- Review duplicate candidates.
+
+**Data-source management**
+- Display connected providers.
+- Last successful synchronization.
+- Last attempted synchronization.
+- Import status.
+- Failed records.
+- Provider errors.
+- Source freshness.
+- Manual synchronization action where permitted.
+
+Never expose provider credentials in the frontend.
+
+**Booking management**
+- View bookings.
+- Filter by status.
+- View booking details.
+- Manage cancellations where authorized.
+
+Use role-based access control.
+
+---
+
+## 6. REAL MAP AND DATA INTEGRATION
+
+VoltPath must support genuine India-wide station discovery.
+
+The frontend is a consumer of verified backend data, not the source of truth.
+
+Expected data providers and integration categories:
+
+1. BEE / EV Yatra official public station information, subject to actual dataset and access availability.
+2. Open Charge Map for supplementary station discovery.
+3. Google Places EV charging information for supported locations and fields, respecting Google Maps Platform terms.
+4. Authorised charging-point operator integrations using OCPI or another officially supported interface.
+5. VoltPath's own backend database for canonical station records and internal bookings.
+
+The frontend must not directly scrape provider websites or expose API credentials.
+
+The backend should consolidate, validate, and reconcile the source information before sending it to the frontend.
+
+**Important data rules**
+
+- Preserve station source information.
+- Distinguish verified and unverified station records.
+- Avoid duplicate station markers.
+- Do not invent live availability.
+- Show the source and freshness of availability where appropriate.
+- Show unavailable information honestly.
+- Keep live availability separate from VoltPath internal booking availability.
+
+### Suggested frontend API contracts
+
+Use the backend's actual existing endpoints if they already exist. Otherwise, coordinate these contracts with backend development.
+
+```http
+POST /api/v1/auth/register
+POST /api/v1/auth/login
+POST /api/v1/auth/logout
+GET  /api/v1/auth/me
+
+GET  /api/v1/stations
+GET  /api/v1/stations/nearby
+GET  /api/v1/stations/viewport
+GET  /api/v1/stations/{station_id}
+GET  /api/v1/stations/{station_id}/availability
+
+GET  /api/v1/operators
+GET  /api/v1/connectors
+GET  /api/v1/states
+GET  /api/v1/cities
+
+GET    /api/v1/vehicles
+POST   /api/v1/vehicles
+PATCH  /api/v1/vehicles/{vehicle_id}
+DELETE /api/v1/vehicles/{vehicle_id}
+
+GET  /api/v1/bookings
+POST /api/v1/bookings
+GET  /api/v1/bookings/{booking_id}
+POST /api/v1/bookings/{booking_id}/cancel
+
+GET  /api/v1/bookings/{booking_id}/payment
+
+GET /api/v1/admin/dashboard
+GET /api/v1/admin/stations
+GET /api/v1/admin/data-sources
+GET /api/v1/admin/import-jobs
+GET /api/v1/admin/bookings
+```
+
+Do not assume these endpoints already exist. Verify the backend API contract and adapt the frontend service layer accordingly.
+
+---
+
+## 7. INTERACTION AND FUNCTIONALITY REQUIREMENTS
+
+Every visible interactive element must have a meaningful action.
+
+Implement:
+- Navigation.
+- Search.
+- Filtering.
+- Sorting.
+- Pagination.
+- Map interaction.
+- Form validation.
+- Modal opening and closing.
+- Dropdowns.
+- Tabs.
+- Booking workflow.
+- Vehicle management.
+- Profile management.
+- Error handling.
+- Loading indicators.
+- Toast notifications.
+- Confirmation dialogs.
+- Responsive navigation.
+
+Do not leave dead buttons.
+
+Do not use `href="#"` as a substitute for functionality.
+
+Do not make controls appear functional when their backend operation is not implemented.
+
+For unsupported features, clearly indicate that the feature is unavailable instead of pretending it works.
+
+---
+
+## 8. APPLICATION STATES
+
+Every major page and API-driven component must support:
+
+1. Initial loading.
+2. Successful response.
+3. Empty response.
+4. Network failure.
+5. Server error.
+6. Unauthorized access.
+7. Expired session.
+8. Validation error.
+9. Stale data.
+10. Partial data.
+
+Use skeleton loaders where appropriate.
+
+Provide useful error messages and retry options.
+
+Avoid blank screens and unexplained failures.
+
+---
+
+## 9. RESPONSIVE DESIGN
+
+The application must work on:
+
+- Desktop.
+- Laptop.
+- Tablet.
+- Android mobile browsers.
+- iPhone browsers.
+
+Desktop:
+- Spacious layouts.
+- Sidebar navigation.
+- Multi-column dashboards.
+- Map and list split view.
+
+Tablet:
+- Adapted navigation.
+- Flexible grids.
+- Usable map and station list.
+
+Mobile:
+- Touch-friendly controls.
+- Compact navigation.
+- Bottom navigation where appropriate.
+- Mobile station results sheet.
+- Properly responsive forms.
+- No horizontal overflow.
+
+Maintain consistent visual identity at every screen size.
+
+---
+
+## 10. DESIGN SYSTEM IMPLEMENTATION
+
+Create reusable design tokens for:
+
+- Primary and secondary colours.
+- Backgrounds.
+- Text colours.
+- Borders.
+- Shadows.
+- Radius.
+- Spacing.
+- Typography.
+- Breakpoints.
+- Focus states.
+- Component sizes.
+
+Create reusable components for:
+
+- Primary buttons.
+- Secondary buttons.
+- Icon buttons.
+- Inputs.
+- Search fields.
+- Dropdowns.
+- Select controls.
+- Filter chips.
+- Status badges.
+- Cards.
+- Tables.
+- Modals.
+- Drawers.
+- Tabs.
+- Tooltips.
+- Toast notifications.
+- Skeleton loaders.
+- Empty states.
+- Station cards.
+- Connector cards.
+- Booking cards.
+
+Keep component behaviour and styling consistent across the application.
+
+---
+
+## 11. ACCESSIBILITY AND SECURITY
+
+Follow WCAG 2.2 AA principles where practical.
+
+Implement:
+- Keyboard navigation.
+- Visible focus indicators.
+- Semantic HTML.
+- Proper labels.
+- Accessible form errors.
+- Sufficient colour contrast.
+- Screen-reader-friendly status information.
+- Reduced-motion support.
+- Touch-friendly targets.
+
+Security requirements:
+- Never store API secrets in frontend code.
+- Never expose OCPI credentials.
+- Do not bypass backend authentication.
+- Use secure session handling appropriate to the backend.
+- Respect authorization responses.
+- Do not trust frontend role checks as the only security layer.
+- Validate user input.
+- Avoid exposing sensitive information in URLs or logs.
+
+---
+
+## 12. PERFORMANCE AND MAINTAINABILITY
+
+The frontend must be built for long-term development.
+
+Implement:
+- Lazy-loaded routes.
+- Reusable components.
+- Efficient API caching.
+- Debounced search.
+- Viewport-based map loading.
+- Marker clustering.
+- Server-side filtering and pagination where supported.
+- Optimized images.
+- Error boundaries.
+- Clear TypeScript types.
+- Centralized API configuration.
+- Environment-based settings.
+
+Do not load every charging station in India into the browser simultaneously.
+
+Use the backend to query stations within the current map bounds.
+
+Do not store restricted third-party provider data in violation of its terms.
+
+---
+
+## 13. ENVIRONMENT CONFIGURATION
+
+Use environment variables.
+
+Example:
+
+```env
+VITE_API_BASE_URL=
+VITE_GOOGLE_MAPS_API_KEY=
+```
+
+Only include variables genuinely required by the frontend.
+
+Use the backend for provider secrets and protected API operations.
+
+Document the required configuration and setup instructions.
+
+Never generate fake API keys.
+
+---
+
+## 14. REQUIRED DEVELOPMENT WORKFLOW
+
+Follow this implementation process carefully.
+
+**Phase 1 — Inspect the existing project**
+
+- Inspect the complete source code.
+- Understand the existing frontend and backend.
+- Identify existing routes and components.
+- Identify existing API endpoints.
+- Identify the current design system.
+- Identify broken or incomplete features.
+- Preserve working functionality.
+
+Do not immediately delete or replace existing code.
+
+**Phase 2 — Establish the design system**
+
+- Implement VoltPath colours.
+- Define typography.
+- Define spacing.
+- Create reusable components.
+- Establish responsive layouts.
+- Implement the navigation system.
+
+**Phase 3 — Build the complete application**
+
+Implement all public, customer, and administrator pages.
+
+Keep the application visually consistent.
+
+**Phase 4 — Integrate backend services**
+
+- Connect authentication.
+- Connect station search.
+- Connect map data.
+- Connect station details.
+- Connect availability.
+- Connect vehicles.
+- Connect bookings.
+- Connect administration.
+
+Do not silently replace API calls with hardcoded arrays.
+
+**Phase 5 — Real map integration**
+
+- Load Google Maps.
+- Connect real backend station coordinates.
+- Implement markers.
+- Implement clustering.
+- Implement map/list synchronization.
+- Implement viewport-based fetching.
+- Handle missing coordinates and API errors.
+
+**Phase 6 — Test all interactions**
+
+Test:
+- Authentication.
+- Navigation.
+- Search.
+- Filters.
+- Map markers.
+- Station details.
+- Vehicle operations.
+- Booking.
+- Cancellation.
+- Profile management.
+- Admin permissions.
+- Error states.
+- Mobile layouts.
+
+**Phase 7 — Final quality check**
+
+Fix:
+- Broken buttons.
+- Broken navigation.
+- Overflow issues.
+- Layout inconsistencies.
+- Console errors.
+- Failed API handling.
+- Missing loading states.
+- Form validation issues.
+- Accessibility issues.
+
+---
+
+## 15. FINAL QUALITY REQUIREMENTS
+
+The finished product must satisfy these conditions:
+
+- It must look like a real commercial EV technology platform.
+- It must have a distinctive VoltPath visual identity.
+- Electric blue must be the primary interactive accent.
+- It must include all required customer and admin pages.
+- It must be responsive.
+- It must use genuine backend data.
+- It must connect to the actual map service.
+- It must support real station coordinates.
+- It must display live availability only when a provider supplies it.
+- It must handle unsupported integrations honestly.
+- It must implement actual frontend interactions.
+- It must have proper loading, error, and empty states.
+- It must be maintainable and extensible.
+- It must not contain fabricated operational statistics.
+- It must not contain fake successful bookings.
+- It must not pretend that a third-party charger has been reserved.
+
+### Final instruction
+
+Do not stop after creating the landing page.
+
+Do not deliver only a visual preview.
+
+Do not replace real functionality with simulated interactions.
+
+Do not invent backend responses or provider data.
+
+Build the entire VoltPath frontend as the actual user-facing application, using the existing backend and verified API contracts wherever available.
+
+If a required backend endpoint, API credential, or external provider integration is missing, document exactly what is missing and build the frontend integration against a clearly defined contract without falsely claiming that the feature is operational.
+
+**The final result should be a polished, production-oriented VoltPath application that is ready to integrate with genuine Indian EV charging infrastructure and real users.**
